@@ -1,0 +1,297 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-obsidian: #0d0a09;
+  --color-charcoal: #15110f;
+  --color-ash: #1a1412;
+  --color-ivory: #f4ece2;
+  --color-sand: #e7dac9;
+  --color-stone: #d8c8b6;
+  --color-muted: #a0958b;
+  --color-amber-accent: #d4a86a;
+  --color-oxblood: #6e2632;
+  --color-oxblood-soft: #d98a96;
+}
+
+/* Hide native scrollbars cleanly across desktop & mobile without breaking sticky positioning */
+:root,
+html,
+body,
+* {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+:root::-webkit-scrollbar,
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+}
+
+@layer base {
+  html {
+    background-color: #0d0a09;
+    color: #f4ece2;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+}
+
+.film-grain {
+  background-image: radial-gradient(
+    ellipse at 70% 40%,
+    rgba(212, 168, 106, 0.07) 0%,
+    transparent 60%
+  );
+}
+
+.editorial-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(244, 236, 226, 0.18) 20%,
+    rgba(244, 236, 226, 0.18) 80%,
+    transparent 100%
+  );
+}
+
+.editorial-rule-dark {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(22, 17, 14, 0.16) 20%,
+    rgba(22, 17, 14, 0.16) 80%,
+    transparent 100%
+  );
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0%, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-scroll-reverse {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+@keyframes slow-diamond-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 34s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-reverse {
+  animation: marquee-scroll-reverse 42s linear infinite;
+  will-change: transform;
+}
+
+.animate-diamond-spin {
+  animation: slow-diamond-spin 14s linear infinite;
+}
+
+.marquee-edge-fade {
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 7%,
+    #000 93%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 7%,
+    #000 93%,
+    transparent 100%
+  );
+}
+
+.text-editorial-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(244, 236, 226, 0.44);
+  transition: color 0.35s ease, -webkit-text-stroke-color 0.35s ease;
+}
+
+.marquee-group:hover .text-editorial-outline {
+  color: rgba(244, 236, 226, 0.94);
+  -webkit-text-stroke-color: transparent;
+}
+
+/* --- CSS-Mask Sprite & Shimmer Button Hover Animations --- */
+@keyframes maskAni {
+  from {
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+  }
+  to {
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+  }
+}
+
+@keyframes maskAni2 {
+  from {
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+  }
+  to {
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+  }
+}
+
+@keyframes owShimmer {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-22deg);
+  }
+}
+
+.anon-btn {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.32s ease,
+    box-shadow 0.32s ease;
+}
+
+.anon-btn:hover {
+  transform: translateY(-2px);
+}
+
+.anon-btn-otherworld:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+/* 1. Urban ink-dissolve mask (top layer dissolves to reveal hover layer) */
+.anon-mask-urban {
+  -webkit-mask-image: url("/masks/urban-sprite.png");
+  mask-image: url("/masks/urban-sprite.png");
+  -webkit-mask-size: 3000% 100%;
+  mask-size: 3000% 100%;
+  -webkit-mask-position: 0 0;
+  mask-position: 0 0;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.anon-btn[data-interacted="true"]:not(:hover) .anon-mask-urban {
+  animation: maskAni2 0.7s steps(29) forwards;
+}
+
+.anon-btn:hover .anon-mask-urban {
+  animation: maskAni 0.7s steps(29) forwards;
+}
+
+/* 2. Razor-sharp GPU corner-to-corner diagonal fill sweep (for Outline buttons) */
+.anon-mask-outline {
+  clip-path: polygon(100% 0%, 100% 0%, 100% 100%, 0% 100%);
+  transition: clip-path 0.48s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: clip-path;
+}
+
+.anon-btn:hover .anon-mask-outline {
+  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, -100% 100%);
+}
+
+/* 2b. Clean outline at rest, full corner-to-corner diagonal sweep strictly on hover */
+.anon-mask-outline-hover {
+  clip-path: polygon(200% 0%, 200% 0%, 200% 100%, 100% 100%);
+  transition: clip-path 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: clip-path;
+}
+
+.anon-btn:hover .anon-mask-outline-hover {
+  clip-path: polygon(0% 0%, 200% 0%, 200% 100%, -100% 100%);
+}
+
+/* 3. Center-outward architectural shutter reveal (distinct from diagonal sweeps) */
+.anon-mask-sweep {
+  clip-path: inset(0 50% 0 50%);
+  transition: clip-path 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.anon-btn:hover .anon-mask-sweep {
+  clip-path: inset(0 0% 0 0%);
+}
+
+/* 4. Hover-only champagne-bronze sweep + specular shimmer for Luxury CTAs */
+.anon-otherworld-fill {
+  clip-path: polygon(0 0, 0 0, -18% 100%, 0 100%);
+  transition: clip-path 0.48s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.anon-btn-otherworld:hover .anon-otherworld-fill {
+  clip-path: polygon(0 0, 118% 0, 100% 100%, -18% 100%);
+}
+
+.anon-shimmer-sheen {
+  opacity: 0;
+}
+
+.anon-btn-otherworld:hover .anon-shimmer-sheen {
+  opacity: 1;
+  animation: owShimmer 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.12s 1 forwards;
+}
+
+.anon-radial-glow {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.anon-btn-otherworld:hover .anon-radial-glow {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-marquee-reverse,
+  .animate-diamond-spin,
+  .anon-btn:hover .anon-mask-urban,
+  .anon-btn[data-interacted="true"]:not(:hover) .anon-mask-urban,
+  .anon-btn-otherworld:hover .anon-shimmer-sheen {
+    animation: none !important;
+  }
+
+  .anon-btn:hover,
+  .anon-btn-otherworld:hover {
+    transform: none;
+  }
+}
